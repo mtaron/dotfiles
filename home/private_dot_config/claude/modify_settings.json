@@ -1,0 +1,3 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $current := .chezmoi.stdin | default "{}" | fromJson -}}
+{{- mergeOverwrite $current .claude | toPrettyJson -}}

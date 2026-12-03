@@ -18,6 +18,7 @@
         "*.sh.tmpl": "shellscript",
         "*.tmpl": "helm",
         "**/.chezmoitemplates/*": "helm",
+        "modify_settings.json": "helm",
         "private_dot_profile": "shellscript",
     }
 }

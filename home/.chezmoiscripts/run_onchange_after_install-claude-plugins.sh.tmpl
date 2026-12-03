@@ -1,0 +1,19 @@
+{{- if lookPath "claude" -}}
+#!/usr/bin/env bash
+# settings.json only enables plugins; Claude Code doesn't download them.
+# Re-runs whenever the plugin or marketplace lists in .chezmoidata/claude.yaml change.
+
+set -euo pipefail
+
+{{ range $name, $marketplace := .claude.extraKnownMarketplaces -}}
+{{- if ne $marketplace.source.source "github" -}}
+{{- fail (printf "claude marketplace %s: unsupported source %q" $name $marketplace.source.source) -}}
+{{- end -}}
+claude plugin marketplace add {{ $marketplace.source.repo | quote }}
+{{ end -}}
+{{ range $plugin, $enabled := .claude.enabledPlugins -}}
+{{- if $enabled -}}
+claude plugin install {{ $plugin | quote }}
+{{ end -}}
+{{- end -}}
+{{- end -}}

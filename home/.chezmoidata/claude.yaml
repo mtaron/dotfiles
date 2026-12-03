@@ -1,0 +1,69 @@
+# Keys merged over ~/.config/claude/settings.json by private_dot_config/claude/modify_settings.json.
+# Keys not listed here are left as Claude Code writes them.
+claude:
+  cleanupPeriodDays: 30
+
+  attribution:
+    commit: ""
+    pr: ""
+
+  enabledPlugins:
+    superpowers@claude-plugins-official: true
+    frontend-design@claude-plugins-official: true
+    playwright@claude-plugins-official: true
+    typescript-lsp@claude-plugins-official: true
+    feature-dev@claude-plugins-official: true
+    github@claude-plugins-official: true
+    security-guidance@claude-plugins-official: true
+    code-review@claude-plugins-official: true
+    code-simplifier@claude-plugins-official: true
+    claude-code-setup@anthropic-plugin-directory: true
+    skill-creator@anthropic-plugin-directory: true
+
+  extraKnownMarketplaces:
+    temporal-marketplace:
+      source:
+        source: github
+        repo: temporalio/claude-temporal-plugin
+    svelte:
+      source:
+        source: github
+        repo: sveltejs/ai-tools
+
+  permissions:
+    disableBypassPermissionsMode: disable
+    deny:
+      - "Read(~/.ssh/**)"
+      - "Read(~/.aws/**)"
+      - "Read(~/.config/gh/**)"
+      - "Read(~/.kube/config)"
+      - "Read(~/.config/claude/.credentials.json)"
+      - "Read(.env)"
+      - "Read(.env.*)"
+      - "Read(!.env.example)"
+      - "Read(*.pem)"
+      - "Read(*.key)"
+
+  sandbox:
+    enabled: true
+    # Docker can't run in the sandbox; kubectl/helm/tilt need the local cluster and ~/.kube.
+    excludedCommands:
+      - "docker *"
+      - "kubectl *"
+      - "helm *"
+      - "helmfile *"
+      - "tilt *"
+    network:
+      # Workaround: the sandbox fails to start under Ubuntu's AppArmor userns restriction.
+      # https://github.com/anthropics/claude-code/issues/105194
+      # Also lets sandboxed commands reach /var/run/docker.sock; remove once fixed.
+      allowAllUnixSockets: true
+    credentials:
+      files:
+        - { path: "~/.ssh", mode: deny }
+        - { path: "~/.aws", mode: deny }
+        - { path: "~/.config/gh", mode: deny }
+        - { path: "~/.config/claude/.credentials.json", mode: deny }
+      envVars:
+        - { name: GH_TOKEN, mode: deny }
+        - { name: GITHUB_TOKEN, mode: deny }

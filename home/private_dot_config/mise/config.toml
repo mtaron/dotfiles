@@ -30,7 +30,6 @@ uv = "latest"
 
 # dev tools
 atuin = "latest"
-aws = "latest"
 bat = "latest"
 dive = "latest"
 fd = "latest"
@@ -46,9 +45,6 @@ task = "latest"
 yq = "latest"
 zoxide = "latest"
 
-"github:floci-io/floci-cli" = "latest"
-"github:temporalio/cli" = "latest"
-
 # kubernetes
 helm = "latest"
 helm-diff = { version = "latest", filter_bins = "helm-diff", depends = ["helm"], postinstall = "helm plugin uninstall diff >/dev/null 2>&1 || true; helm plugin install $MISE_TOOL_INSTALL_PATH/diff" }  # required for helmfile
@@ -57,6 +53,12 @@ kind = "latest"
 kubectl = "latest"
 tilt = "latest"
 
-# infrastructure as code
+# cloud
+aws = "latest"
 opentofu = "latest"
-terragrunt = "latest"
+"github:floci-io/floci-cli" = "latest"
+"github:temporalio/cli" = "latest"
+
+# python
+ty = "latest"
+ruff = "latest"

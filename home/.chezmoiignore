@@ -20,7 +20,3 @@
 .config/opentofu/
 .cache/opentofu/
 {{- end }}
-
-{{ if not (lookPath "terragrunt") -}}
-.config/zsh/zshrc.d/terragrunt.zsh
-{{- end }}

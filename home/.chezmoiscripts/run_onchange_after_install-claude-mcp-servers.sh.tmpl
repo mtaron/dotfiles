@@ -1,0 +1,14 @@
+{{- if lookPath "claude" -}}
+#!/usr/bin/env bash
+# Registers the servers in .chezmoidata/mcp.yaml at user scope in ~/.claude.json, which
+# Claude Code owns. Re-runs whenever a definition changes; other servers are left alone.
+
+set -euo pipefail
+{{ range $name, $server := .mcpServers }}
+claude mcp remove --scope user {{ quote $name }} >/dev/null 2>&1 || true
+claude mcp add-json --scope user {{ quote $name }} "$(cat <<'EOF'
+{{ toJson $server }}
+EOF
+)"
+{{ end -}}
+{{- end -}}

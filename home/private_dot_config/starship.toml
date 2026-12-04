@@ -1,0 +1,41 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+# Rendered by `starship statusline claude-code` (Claude Code's statusLine).
+# The modules below only appear in this profile; the shell prompt uses starship's defaults.
+[profiles]
+claude-code = """
+$claude_model \
+$claude_context\
+$fill\
+$claude_cost \
+$git_branch\
+$git_state\
+$git_status \
+$directory\
+"""
+
+[fill]
+symbol = " "
+
+[claude_model]
+format = "[$model]($style)"
+
+[claude_context]
+format = "[$gauge $percentage]($style)"
+gauge_width = 8
+
+# Same colors as the default, but visible from 0% instead of hidden below 30%.
+[[claude_context.display]]
+threshold = 0
+style = "bold green"
+
+[[claude_context.display]]
+threshold = 60
+style = "bold yellow"
+
+[[claude_context.display]]
+threshold = 80
+style = "bold red"
+
+[claude_cost]
+format = '[\$$cost]($style)'

@@ -13,7 +13,6 @@ claude:
     playwright@claude-plugins-official: true
     typescript-lsp@claude-plugins-official: true
     feature-dev@claude-plugins-official: true
-    github@claude-plugins-official: true
     security-guidance@claude-plugins-official: true
     code-review@claude-plugins-official: true
     code-simplifier@claude-plugins-official: true
@@ -44,6 +43,21 @@ claude:
       - "Read(*.pem)"
       - "Read(*.key)"
 
+  # Layout lives in the claude-code profile of ~/.config/starship.toml.
+  statusLine:
+    type: command
+    command: "$HOME/.local/share/mise/shims/starship statusline claude-code --terminal-width $((${COLUMNS:-84} - 4))"
+
+  # Record Claude's shell commands in atuin history: https://docs.atuin.sh/latest/guide/agent-hooks/
+  hooks:
+    PreToolUse: &atuin-hook
+      - matcher: "^Bash$"
+        hooks:
+          - type: command
+            command: "$HOME/.local/share/mise/shims/atuin hook claude-code"
+    PostToolUse: *atuin-hook
+    PostToolUseFailure: *atuin-hook
+
   sandbox:
     enabled: true
     # Docker can't run in the sandbox; kubectl/helm/tilt need the local cluster and ~/.kube.
@@ -54,6 +68,9 @@ claude:
       - "helmfile *"
       - "tilt *"
     network:
+      allowedDomains:
+        - raw.githubusercontent.com
+        - github.com
       # Workaround: the sandbox fails to start under Ubuntu's AppArmor userns restriction.
       # https://github.com/anthropics/claude-code/issues/105194
       # Also lets sandboxed commands reach /var/run/docker.sock; remove once fixed.

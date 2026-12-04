@@ -1,0 +1,9 @@
+# MCP servers available to every agent tool.
+# Definitions use Claude Code's format; a script per tool registers them:
+#   Claude Code: .chezmoiscripts/run_onchange_after_install-claude-mcp-servers.sh.tmpl
+mcpServers:
+  github:
+    type: http
+    url: https://api.githubcopilot.com/mcp/
+    # Fetches gh's keyring token on each connect, so it never sits in an env var or file.
+    headersHelper: 'echo "{\"Authorization\": \"Bearer $(gh auth token)\"}"'

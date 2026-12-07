@@ -1,0 +1,13 @@
+{{- if not .headless -}}
+#!/usr/bin/env bash
+#
+# Install the monitor layout system-wide so mutter also uses it for the GDM
+# login screen (and any user without their own ~/.config/monitors.xml).
+# mutter reads monitors.xml from $XDG_CONFIG_DIRS as a fallback system config.
+#
+# monitors.xml hash: {{ include "private_dot_config/monitors.xml" | sha256sum }}
+
+set -euo pipefail
+
+sudo install --mode 0644 "{{ .chezmoi.sourceDir }}/private_dot_config/monitors.xml" /etc/xdg/monitors.xml
+{{- end -}}

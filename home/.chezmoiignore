@@ -8,6 +8,7 @@
 
 {{ if or (not (eq .osid "linux-ubuntu")) .headless -}}
 .local/bin/kernel-clean
+.config/monitors.xml
 {{- end -}}
 
 # Application specific ignores

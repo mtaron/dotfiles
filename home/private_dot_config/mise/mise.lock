@@ -3,24 +3,24 @@
 lockfile_version = 5
 
 [[tools.atuin]]
-version = "18.25.1"
+version = "18.26.0"
 backend = "aqua:atuinsh/atuin"
 specifiers = ["latest"]
 
 [tools.atuin."platforms.linux-x64"]
-checksum = "sha256:bd586c8c5ba631c3e545b1665fdd0bfc1d8aa4954e6b6a488dc712c8d8a89f10"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.25.1/atuin-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455537"
+checksum = "sha256:46c3881c3ed7e1d9e4172c0b291a51a15b8286747550602ad76195d4223a1508"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.26.0/atuin-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/825290095"
 provenance = "github-attestations"
 
 [[tools.aws]]
-version = "2.43.2"
+version = "2.43.3"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.aws."platforms.linux-x64"]
-checksum = "sha256:2202f3325020120d15bb607616addab35844abc415ed948a325aa8d6b634b705"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.2.zip"
+checksum = "sha256:9308a3d27aa5f34985ed59ff79bfd29b5378d407eee9d507f86e8f8da5a17919"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.3.zip"
 
 [[tools.bat]]
 version = "0.27.0"
@@ -106,23 +106,24 @@ checksum = "sha256:d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53
 url = "https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz"
 
 [[tools.helm-diff]]
-version = "3.15.15"
+version = "3.15.16"
 backend = "github:databus23/helm-diff"
 specifiers = ["latest"]
 
 [tools.helm-diff."platforms.linux-x64"]
-checksum = "sha256:504e99410611daa70702362e1b10dc74929df8a912cb3f6b5d21d1ee9d0cb7d9"
-url = "https://github.com/databus23/helm-diff/releases/download/v3.15.15/helm-diff-linux-amd64.tgz"
-url_api = "https://api.github.com/repos/databus23/helm-diff/releases/assets/589788383"
+checksum = "sha256:41396f43a9cbd78831d72cd28f30e828a2d8f158d0c9c1acacfe1bafbaeb703f"
+checksum_source = "mise-versions"
+url = "https://github.com/databus23/helm-diff/releases/download/v3.15.16/helm-diff-linux-amd64.tgz"
+url_api = "https://api.github.com/repos/databus23/helm-diff/releases/assets/831804086"
 
 [[tools.helmfile]]
-version = "1.8.6"
+version = "1.8.7"
 backend = "packslip:github.com/helmfile/helmfile"
 specifiers = ["latest"]
 
 [tools.helmfile."platforms.linux-x64"]
-checksum = "sha256:2018c1c2a9a5f113f298565ad65199bde2a9c8f9b417a5237d998e55a8fd157b"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_amd64.tar.gz"
+checksum = "sha256:33ce9d7507fb631a59361fb78878e48050932326f26b8a1e3946d774b6623bc2"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.7/helmfile_1.8.7_linux_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
 repository_ids = { repository = "474521466" }
 
@@ -240,14 +241,15 @@ url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/768307340
 provenance = "github-attestations"
 
 [[tools.shellcheck]]
-version = "0.11.0"
+version = "0.12.0"
 backend = "aqua:koalaman/shellcheck"
 specifiers = ["latest"]
 
 [tools.shellcheck."platforms.linux-x64"]
-checksum = "sha256:8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056942"
+checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
 
 [[tools.shfmt]]
 version = "3.15.0"
@@ -261,14 +263,15 @@ url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux
 url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762022"
 
 [[tools.starship]]
-version = "1.27.0"
+version = "1.28.0"
 backend = "aqua:starship/starship"
 specifiers = ["latest"]
 
 [tools.starship."platforms.linux-x64"]
-checksum = "sha256:3b94758850901717eb36aa1b53f8492c1322506ec6d41273bc6151e79ed8e4a1"
-url = "https://github.com/starship/starship/releases/download/v1.27.0/starship-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/650074501"
+checksum = "sha256:354eb37cf2e7ccbaead900d07e7b2f20e3e981ad0b2e6ea1390572fc5cb1d136"
+checksum_source = "mise-versions"
+url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245351"
 
 [[tools.task]]
 version = "3.55.0"
@@ -282,36 +285,36 @@ url = "https://github.com/go-task/task/releases/download/v3.55.0/task_linux_amd6
 url_api = "https://api.github.com/repos/go-task/task/releases/assets/819289239"
 
 [[tools.tilt]]
-version = "0.37.9"
+version = "0.38.0"
 backend = "aqua:tilt-dev/tilt"
 specifiers = ["latest"]
 
 [tools.tilt."platforms.linux-x64"]
-checksum = "sha256:e70bb856b8e1cddb249b1e4231c1b1edca1f78167415effbdc9a1e893b6b9a19"
+checksum = "sha256:678bb3fbe9fe4ce6a62f67fd7c560cdc661b324a72e82cfd57e2e9b20ff03261"
 checksum_source = "mise-versions"
-url = "https://github.com/tilt-dev/tilt/releases/download/v0.37.9/tilt.0.37.9.linux.x86_64.tar.gz"
-url_api = "https://api.github.com/repos/tilt-dev/tilt/releases/assets/745905350"
+url = "https://github.com/tilt-dev/tilt/releases/download/v0.38.0/tilt.0.38.0.linux.x86_64.tar.gz"
+url_api = "https://api.github.com/repos/tilt-dev/tilt/releases/assets/835135756"
 
 [[tools.ty]]
-version = "1.0.0"
+version = "1.2.0"
 backend = "aqua:astral-sh/ty"
 specifiers = ["latest"]
 
 [tools.ty."platforms.linux-x64"]
-checksum = "sha256:ad58868bf4a0bf9655d21a310f9e5970f92cb22ba3d3202cd63f2de61a3046b2"
-url = "https://github.com/astral-sh/ty/releases/download/1.0.0/ty-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/818317665"
+checksum = "sha256:0a87791fed72d42e92779072b89538cfe512cd0157c7078ca5dad9594fbcbe13"
+url = "https://github.com/astral-sh/ty/releases/download/1.2.0/ty-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/835014343"
 provenance = "github-attestations"
 
 [[tools.uv]]
-version = "0.13.12"
+version = "0.13.13"
 backend = "aqua:astral-sh/uv"
 specifiers = ["latest"]
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:0bc2e0afabc7791518b20545e54bc5dec8c401b4063ce4b5060133a73210f8ee"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/819508815"
+checksum = "sha256:f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744071"
 provenance = "github-attestations"
 
 [[tools.yq]]
@@ -326,11 +329,12 @@ url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/726219936"
 provenance = "cosign"
 
 [[tools.zoxide]]
-version = "0.10.0"
+version = "0.11.0"
 backend = "aqua:ajeetdsouza/zoxide"
 specifiers = ["latest"]
 
 [tools.zoxide."platforms.linux-x64"]
-checksum = "sha256:2d93385b99f3e82cf2701609a1bffcad863fbeb75aa3fe7eb6be4d29be68b1ae"
-url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.10.0/zoxide-0.10.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/466316293"
+checksum = "sha256:566b8401ac2bf1bb8e3c7f823fc7061624b86ad330862ba99bcebd478dce19b0"
+checksum_source = "mise-versions"
+url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide-0.11.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/826644547"

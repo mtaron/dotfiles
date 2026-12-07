@@ -4,11 +4,11 @@ externals:
     version: "d99d5dc4b27695612de2b7054bb583dd19a7235d"
     sha256: "e9ab0caa21bde4fa79c64962ff53d3fd1ae38283649b6b84c7a46200a1e6b2aa"
   ohmyzsh:
-    version: "5b5bf2c51ab1d7999aedaffb1235e2383a82dd5a"
-    sha256: "f0169c51027ae666fa6d83c436b1dbc87b14a2459b0b58fcdff2efebbd1fd8a1"
+    version: "2dee1cb94f5221de0bc13f4f3fa3680d58207f9e"
+    sha256: "604404f7e2f9255350bc19da4e850b268a0581110ba34f8863ec1923d24ea051"
   mise:
-    version: "v2026.12.2"
-    sha256: "dac16fb5eb713f043378f016d1c0b62119e19023e6a469e56504f0f10cb1bab5"
+    version: "v2026.12.5"
+    sha256: "144e9d71401f86e975375a1b466e8ee419f2e0c3f7a5d5d217e436545e1cc624"
     completions_sha256: "00409228e124a9f64996b21e4c958dfb9dc71a952326361cf70a67bbd59f9c89"
   # zgenom plugins, cloned and pinned by zgenom in .zshrc (no archive checksum needed).
   zsh_shift_select:

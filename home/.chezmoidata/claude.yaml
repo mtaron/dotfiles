@@ -59,7 +59,9 @@ claude:
     PostToolUseFailure: *atuin-hook
 
   sandbox:
-    enabled: true
+    # Sandbox basically does work on Ubuntu
+    # https://github.com/anthropics/claude-code/issues/43454
+    enabled: false
     # Docker can't run in the sandbox; kubectl/helm/tilt need the local cluster and ~/.kube.
     excludedCommands:
       - "docker *"
@@ -69,12 +71,8 @@ claude:
       - "tilt *"
     network:
       allowedDomains:
-        - raw.githubusercontent.com
+        - githubusercontent.com
         - github.com
-      # Workaround: the sandbox fails to start under Ubuntu's AppArmor userns restriction.
-      # https://github.com/anthropics/claude-code/issues/105194
-      # Also lets sandboxed commands reach /var/run/docker.sock; remove once fixed.
-      allowAllUnixSockets: true
     credentials:
       files:
         - { path: "~/.ssh", mode: deny }
